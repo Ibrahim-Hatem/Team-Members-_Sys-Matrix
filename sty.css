@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:root {
+    --bg: #030712;
+    --card-bg: rgba(17, 24, 39, 0.7);
+    --primary: #cc8e1a;
+    --primary-light: #ffb347;
+    --secondary: #38bdf8;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.05);
+
+}
+:root{
+    --bg-color: #0b0f19;
+    --second-bg-color: #121826;
+
+    --text-color: #cbd5e1; /* أهدى للقراءة */
+
+    --main-color: #cc8e1a;
+
+    --accent-color: #38bdf8; /* درجة مساعدة من نفس عيلة الأزرق */
+
+    --gradient: linear-gradient(45deg, #00c2ff, #38bdf8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+
+    min-height: 100vh;
+
+    /* مهم جدًا عشان الموبايل */
+    display: block;
+    overflow-x: hidden;
+}
+
+/* خلفية متحركة */
+body::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(236, 155, 4, 0.062), transparent 60%);
+    z-index: -1;
+    animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* العنوان */
+h1 {
+    text-align: center;
+    margin: 25px 0;
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+/* الكونتينر */
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    /* مهم للموبايل */
+
+}
+
+/* الكارد */
+.card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: var(--card-bg);
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--border-color);
+
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(204, 142, 26, 0.15);
+}
+
+/* الايقونة */
+.icon-box {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(204, 142, 26, 0.1);
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* التفاصيل */
+.details {
+    display: flex;
+    flex-direction: column;
+}
+
+.name {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.role {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
+.id-tag {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--primary);
+    background: rgba(204, 142, 26, 0.08);
+    padding: 5px 10px;
+    border-radius: 50px;
+}
+
+/* 📱 الموبايل (هنا الحل الحقيقي بتاعك) */
+/* 📱 الموبايل - النسخة العملاقة المنظمة */
+/* 📱 التعديل السحري للموبايل */
+@media (max-width: 768px) {
+    
+    /* إلغاء أي هوامش جانبية من الـ body */
+    body {
+        padding: 10px 5px !important;
+    }
+
+    /* تخلي الحاوية تاخد العرض كامل */
+    .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 5px !important;
+        gap: 15px !important; /* مسافة معقولة بين الكروت */
+    }
+
+    /* الكارت: نخليه عريض وواضح */
+    .card {
+        width: 100% !important;
+        padding: 25px 15px !important; /* تكبير المساحة الداخلية */
+        gap: 15px !important;
+        border-radius: 15px !important;
+        flex-direction: row !important; /* يفضلوا جنب بعض بس بحجم أكبر */
+        justify-content: flex-start !important;
+    }
+
+    /* تكبير الأيقونة */
+    .icon-box {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 28px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* تكبير النصوص جداً */
+    .name {
+        font-size: 1.3rem !important; /* خط كبير وواضح */
+        font-weight: 800 !important;
+        display: block !important;
+    }
+
+    .role {
+        font-size: 0.9rem !important;
+        display: block !important;
+    }
+
+    /* الـ ID نخليه واضح أو ننزله تحت لو ضايقنا */
+    .id-tag {
+        font-size: 0.8rem !important;
+        padding: 4px 10px !important;
+        position: relative !important;
+        margin-left: auto !important;
+    }
+}
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.8rem; /* حجم متناسق جداً */
+    background: #111; /* خلفية داكنة لفخامة أعلى */
+    color: var(--main-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .15rem;
+    border-radius: 1.2rem; /* حواف عصرية (ليست دائرية بالكامل) */
+    border: .1rem solid var(--main-color);
+    cursor: pointer;
+    z-index: 1;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    /* ظل متعدد الطبقات يعطي ثقل للزرار */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* تأثير "الفيضان" اللوني من الداخل */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: var(--main-color);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: -1;
+}
+
+/* لمعة كريستالية بتعدي عند الوقوف */
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover {
+    color: #111; /* اللون بيقلب عشان يظهر فوق لون الموقع */
+    transform: translateY(-5px) scale(1.02); /* رفعة بسيطة بتجذب العين */
+    box-shadow: 0 10px 25px rgba(var(--main-color-rgb), 0.5); /* توهج ناعم بلون موقعك */
+}
+
+.btn:hover::before {
+    width: 100%; /* اللون بيملا الزرار بانسيابية */
+}
+
+.btn:hover::after {
+    left: 100%; /* اللمعة بتجري بسرعة خاطفة */
+}
+
+/* تأثير الضغط (Tactile Feedback) */
+.btn:active {
+    transform: translateY(-2px) scale(0.95);
+}
